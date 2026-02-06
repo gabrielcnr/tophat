@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tophat"
+version = "0.1.0"
+description = "Peer-to-peer file & clipboard transfer tool"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=10.0.0",
+    "redis>=5.0.0",
+    "cryptography>=41.0.0",
+    "pyperclip>=1.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+tophat = "tophat.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tophat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Pixi configuration
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64"]
+
+[tool.pixi.pypi-dependencies]
+tophat = { path = ".", editable = true }
+
+[tool.pixi.dependencies]
+python = ">=3.10"
+
+[tool.pixi.feature.dev.dependencies]
+pytest = ">=7.0.0"
+
+[tool.pixi.environments]
+default = { features = [], solve-group = "default" }
+dev = { features = ["dev"], solve-group = "default" }
+
+[tool.pixi.tasks]
+test = "pytest"
